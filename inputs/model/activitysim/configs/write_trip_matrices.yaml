@@ -51,15 +51,15 @@ MATRICES:
       - name: sov_inc1
         data_field: PNR_INB_DRIVE_LEG_VOT1_EA
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: sov_inc2
         data_field: PNR_INB_DRIVE_LEG_VOT2_EA
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: sov_inc3
         data_field: PNR_INB_DRIVE_LEG_VOT3_EA
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: walk
         data_field: WALK_EA
       - name: bike
@@ -75,10 +75,10 @@ MATRICES:
       - name: pnr_transit
         data_field: PNR_OUT_TRNST_LEG_EA
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: pnr_transit
         data_field: PNR_INB_TRNST_LEG_EA
-        origin: destination
+        origin: origin
         destination: pnr_zone_id
       - name: tnc_inc1
         data_field: TNC_EA_1
@@ -123,15 +123,15 @@ MATRICES:
       - name: sov_inc1
         data_field: PNR_INB_DRIVE_LEG_VOT1_AM
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: sov_inc2
         data_field: PNR_INB_DRIVE_LEG_VOT2_AM
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: sov_inc3
         data_field: PNR_INB_DRIVE_LEG_VOT3_AM
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: walk
         data_field: WALK_AM
       - name: bike
@@ -147,10 +147,10 @@ MATRICES:
       - name: pnr_transit
         data_field: PNR_OUT_TRNST_LEG_AM
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: pnr_transit
         data_field: PNR_INB_TRNST_LEG_AM
-        origin: destination
+        origin: origin
         destination: pnr_zone_id
       - name: tnc_inc1
         data_field: TNC_AM_1
@@ -195,15 +195,15 @@ MATRICES:
       - name: sov_inc1
         data_field: PNR_INB_DRIVE_LEG_VOT1_MD
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: sov_inc2
         data_field: PNR_INB_DRIVE_LEG_VOT2_MD
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: sov_inc3
         data_field: PNR_INB_DRIVE_LEG_VOT3_MD
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: walk
         data_field: WALK_MD
       - name: bike
@@ -219,10 +219,10 @@ MATRICES:
       - name: pnr_transit
         data_field: PNR_OUT_TRNST_LEG_MD
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: pnr_transit
         data_field: PNR_INB_TRNST_LEG_MD
-        origin: destination
+        origin: origin
         destination: pnr_zone_id
       - name: tnc_inc1
         data_field: TNC_MD_1
@@ -267,15 +267,15 @@ MATRICES:
       - name: sov_inc1
         data_field: PNR_INB_DRIVE_LEG_VOT1_PM
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: sov_inc2
         data_field: PNR_INB_DRIVE_LEG_VOT2_PM
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: sov_inc3
         data_field: PNR_INB_DRIVE_LEG_VOT3_PM
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: walk
         data_field: WALK_PM
       - name: bike
@@ -291,10 +291,10 @@ MATRICES:
       - name: pnr_transit
         data_field: PNR_OUT_TRNST_LEG_PM
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: pnr_transit
         data_field: PNR_INB_TRNST_LEG_PM
-        origin: destination
+        origin: origin
         destination: pnr_zone_id
       - name: tnc_inc1
         data_field: TNC_PM_1
@@ -339,15 +339,15 @@ MATRICES:
       - name: sov_inc1
         data_field: PNR_INB_DRIVE_LEG_VOT1_EV
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: sov_inc2
         data_field: PNR_INB_DRIVE_LEG_VOT2_EV
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: sov_inc3
         data_field: PNR_INB_DRIVE_LEG_VOT3_EV
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: walk
         data_field: WALK_EV
       - name: bike
@@ -363,10 +363,10 @@ MATRICES:
       - name: pnr_transit
         data_field: PNR_OUT_TRNST_LEG_EV
         origin: pnr_zone_id
-        destination: origin
+        destination: destination
       - name: pnr_transit
         data_field: PNR_INB_TRNST_LEG_EV
-        origin: destination
+        origin: origin
         destination: pnr_zone_id
       - name: tnc_inc1
         data_field: TNC_EV_1
