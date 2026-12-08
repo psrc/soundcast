@@ -55,6 +55,7 @@ util_WALK_LOC_Destination_zone_densityIndex,WALK_LOC - Destination zone densityI
 util_WALK_LOC_Person_is_10_years_old_or_younger,WALK_LOC - Person is 10 years old or younger,@(df.age <= 10),,,,,,coef_age010_trn,,,,,,
 #,Walk to Light Rail,,,,,,,,,,,,,
 util_WALK_LR_Unavailable,WALK_LR - Unavailable,walk_light_rail_available == False,,,,,,,-999,,,,,
+util_WALK_LR_ASC_walk_loc_tour,WALK_LR - Calibration penalty for WALK_LOC tours,i_tour_mode == 6,,,,,,,coef_walk_lr_walk_loc_tour,,,,,
 util_WALK_LR_In_vehicle_time_not_on_light_rail,WALK_LR - In-vehicle time not on light rail,@(odt_skims['ivtwr'] - odt_skims['ivtwrr']) * df.time_factor,,,,,,,coef_ivt,,,,,
 util_WALK_LR_In_vehicle_time_on_light_rail,WALK_LR - In-vehicle time on light rail (incremental w/ ivt),@odt_skims['ivtwrr'] * df.time_factor,,,,,,,coef_ivt,,,,,
 #util_WALK_LR_iwait_time,WALK_LR - iwait time,@odt_skims['iwtwr'] * df.time_factor,,,,,,,coef_iwait,,,,,
