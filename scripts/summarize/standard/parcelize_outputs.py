@@ -9,7 +9,7 @@ import time
 # suppress pandas warnings
 warnings.filterwarnings('ignore')
 pd.options.mode.chained_assignment = None
-
+pd.set_option("compute.use_numexpr", False)
 
 def prepare_inputs(state, use_sample, output_dir):
     """Load ActivitySim outputs and parcel geography needed for parcel assignment."""
