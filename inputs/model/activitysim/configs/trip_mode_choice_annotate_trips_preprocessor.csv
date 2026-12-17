@@ -19,6 +19,7 @@ Description,Target,Expression
 ,tour_mode_is_bike,i_tour_mode == I_BIKE_MODE
 ,tour_mode_is_walk_transit,i_tour_mode.isin(I_WALK_TRANSIT_MODES)
 ,tour_mode_is_drive_transit,i_tour_mode == I_DRIVE_TRANSIT_MODES
+,tour_mode_is_knr_transit,i_tour_mode == I_KNR_TRANSIT_MODES
 ,tour_mode_is_ride_hail,i_tour_mode == I_RIDE_HAIL_MODES
 ,tour_mode_is_schoolbus,i_tour_mode == I_SCHOOLBUS_MODE
 #,,
@@ -77,6 +78,8 @@ dest terminal time not counted at home,_dest_terminal_time,"np.where(inbound & l
 ,walk_commuter_available,walk_transit_available & (i_tour_mode >= 9) & (odt_skims['ivtwc']>0) 
 ,drive_transit_available_outbound,(_destination_distance_to_transit <= walkThresh) & df.outbound & (odt_skims['ivtwpnr']>0)
 ,drive_transit_available_inbound,(_origin_distance_to_transit <= walkThresh) & ~df.outbound & (odt_skims['ivtwpnr']>0)
+,knr_available_outbound,(_destination_distance_to_transit <= walkThresh) & df.outbound & (odt_skims['ivtwpnr']>0)
+,knr_available_inbound,(_origin_distance_to_transit <= walkThresh) & ~df.outbound & (odt_skims['ivtwpnr']>0)
 ,origin_walk_time,_origin_distance_to_transit*60/walkSpeed
 ,destination_walk_time,_destination_distance_to_transit*60/walkSpeed
 # RIDEHAIL,,
