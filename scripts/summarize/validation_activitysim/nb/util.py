@@ -5,6 +5,8 @@ import pandas as pd
 from pathlib import Path
 import toml
 import plotly.express as px
+from IPython.display import HTML, display
+import base64
 
 from scripts.summarize.notebook_styling import psrc_theme
 from scripts.settings.state import InputSettings, SummarySettings
@@ -88,7 +90,7 @@ def get_validation_data(summary_config, df_name, weight_col, uncloned=True):
                          schema_overrides={'prev_home_notwa_zip': pl.String,
                                            'tour_type_id': pl.String,
                                            'transit_quality_flag': pl.String},
-                         null_values="Missing Response")
+                         null_values=["Missing Response","NA"])
 
         # Add source column
         df = df.with_columns(
@@ -103,10 +105,10 @@ def get_validation_data(summary_config, df_name, weight_col, uncloned=True):
     
     if df_name == "tours":
         survey_data = survey_data.rename({
-            "survey_tour_id": "tour_id",
+            # "survey_tour_id": "tour_id",
             "tour_distance": "tour_distance_one_way",
             # 'tour_weight_x': 'tour_weight',
-            "survey_parent_tour_id": "parent_tour_id",
+            # "survey_parent_tour_id": "parent_tour_id",
             # park and ride skims
             # 'time_home_to_pnr_lot': 'pnr_olt_time'
             })
@@ -119,7 +121,7 @@ def get_validation_data(summary_config, df_name, weight_col, uncloned=True):
     if df_name == "trips":
         survey_data = survey_data.rename({
             "trip_distance": "od_dist_drive",
-            "survey_tour_id": "tour_id"
+            # "survey_tour_id": "tour_id"
             })
 
     col_list = np.intersect1d(survey_data.columns, model.columns)
@@ -450,6 +452,20 @@ def create_time_bin_120mins(col):
     )
 
 # plotting functions
+def btn_download_csv(download_df, title):
+   
+   csv_string = download_df.to_csv(index=False)
+   b64 = base64.b64encode(csv_string.encode()).decode()
+
+   button_html = f'''
+   <a download="{title}.csv" 
+      href="data:text/csv;base64,{b64}" 
+      style="display: inline-block; padding: 6px 12px; font-size: 13px; color: #333; background-color: #f8f9fa; border: 1px solid #ccc; border-radius: 4px; text-decoration: none;">
+      ↓ Download {title}
+   </a>
+   '''
+
+   display(HTML(button_html))
 
 def plot_share_barchart(data, weight, share_col, 
                         title, height=400, width=700, dropna=True):
@@ -471,6 +487,8 @@ def plot_share_barchart(data, weight, share_col,
     fig.for_each_annotation(lambda a: a.update(text = a.text.split("=")[-1]))
     fig.update_layout(height=height, width=width, yaxis=dict(tickformat=".1%"))
     fig.show()
+
+    btn_download_csv(df_plot, "barchart data")
 
 def plot_share_facetbar(data, weight, share_col, title, 
                         facet_col, facet_col_wrap=3,
@@ -511,3 +529,5 @@ def plot_share_facetbar(data, weight, share_col, title,
         # fig.update_layout(yaxis1=dict(tickformat=".0%"), yaxis2=dict(tickformat=".0%"))
 
     fig.show()
+
+    btn_download_csv(df_plot, "facet barchart data")
