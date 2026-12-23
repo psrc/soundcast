@@ -35,6 +35,7 @@ NESTS:
               coefficient: coef_nest_TRANSIT_DRIVEACCESS
               alternatives:
               - DRIVE_TRN
+              - KNR_TRN
       - name: RIDEHAIL
         coefficient: coef_nest_RIDEHAIL
         alternatives:
@@ -58,8 +59,9 @@ CONSTANTS:
     WALK_FRY: 8
     WALK_COM: 9
     DRIVE_TRN: 10
-    TNC: 11
-    SCH_BUS: 12
+    KNR_TRN: 11
+    TNC: 12
+    SCH_BUS: 13
   I_SOV_MODES: 1
   I_SR2_MODES: 2
   I_SR3P_MODES: 3
@@ -67,9 +69,9 @@ CONSTANTS:
   I_WALK_MODE: 4
   I_BIKE_MODE: 5
   I_WALK_TRANSIT_MODES: [6, 7, 8, 9]
-  I_DRIVE_TRANSIT_MODES: 10
-  I_RIDE_HAIL_MODES: 11
-  I_SCHOOLBUS_MODE: 12
+  I_DRIVE_TRANSIT_MODES: [10, 11]
+  I_RIDE_HAIL_MODES: 12
+  I_SCHOOLBUS_MODE: 13
 
 # so far, we can use the same spec as for non-joint tours
 preprocessor:
