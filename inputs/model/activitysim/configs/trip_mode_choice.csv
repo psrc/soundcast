@@ -70,7 +70,7 @@ util_WALK_LR_Person_is_10_years_old_or_younger,WALK_LR - Person is 10 years old 
 #,Walk to Ferry,,,,,,,,,,,,,,
 util_WALK_FRY_Unavailable,WALK_FRY - Unavailable,walk_ferry_available == False,,,,,,,,-999,,,,,
 util_WALK_FRY_In_vehicle_time_not_on_ferry,WALK_FRY - In-vehicle time not on ferry,@(odt_skims['ivtwf'] - odt_skims['ivtwff']) * df.time_factor,,,,,,,,coef_ivt,,,,,
-util_WALK_FRY_In_vehicle_time_on_ferry,WALK_FRY - In-vehicle time on ferry (incremental w/ ivt),@odt_skims['ivtwff'] * df.time_factor,,,,,,,,coef_ivt_fry,,,,,
+util_WALK_FRY_In_vehicle_time_on_ferry,WALK_FRY - In-vehicle time on ferry (incremental w/ ivt),@odt_skims['ivtwff'] * df.time_factor,,,,,,,,coef_ivt,,,,,
 #util_WALK_FRY_iwait_time,WALK_FRY - iwait time,@odt_skims['iwtwf'] * df.time_factor,,,,,,,,coef_iwait,,,,,
 util_WALK_FRY_iwait_time_new,WALK_FRY - iwait time new,@(0.275 + 0.788 * np.exp((odt_skims['iwtwf'] * -0.011))) * odt_skims['iwtwf'] * df.time_factor,,,,,,,,coef_iwait,,,,,
 #util_WALK_FRY_transfer_wait_time,WALK_FRY - transfer wait time,@odt_skims['xfrwf'] * df.time_factor,,,,,,,,coef_xwait,,,,,
@@ -159,7 +159,6 @@ util_tour_mode_is_walk,Walk tour mode availability,tour_mode_is_walk,-999,-999,-
 util_tour_mode_is_bike,Bike tour mode availability,tour_mode_is_bike,-999,-999,-999,-999,,-999,-999,-999,-999,-999,-999,-999,-999
 util_tour_mode_is_walk_transit,Walk to Transit tour mode availability,tour_mode_is_walk_transit,-999,,,,-999,,,,,-999,-999,,-999
 util_tour_mode_is_drive_transit,Drive to Transit tour modes availability,tour_mode_is_drive_transit,-999,-999,-999,-999,-999,-999,-999,-999,-999,,-999,,-999
-util_tour_mode_is_knr_transit,Kiss and Ride tour modes availability,tour_mode_is_knr_transit,-999,-999,-999,,,,,,,-999,,,-999
 util_tour_mode_is_ride_hail,Ride hail tour modes availability,tour_mode_is_ride_hail,-999,,,,-999,-999,-999,-999,-999,-999,-999,,-999
 util_tour_mode_is_schoolbus,School bus tour modes availability,tour_mode_is_schoolbus,-999,,,,-999,-999,-999,-999,-999,-999,-999,-999,
 ,#indiv tour ASCs,,,,,,,,,,,,,,
@@ -186,7 +185,6 @@ util_Walk_to_Transit_tour_mode_ASC_shared_ride_3_plus,Walk to Transit tour mode 
 util_Walk_to_Transit_tour_mode_ASC_walk,Walk to Transit tour mode ASC -- walk,@(df.is_indiv & df.tour_mode_is_walk_transit),,,,walk_transit_ASC_walk,,,,,,,,,
 util_Walk_to_Transit_tour_mode_ASC_ride_hail,Walk to Transit tour mode ASC -- ride hail,@(df.is_indiv & df.tour_mode_is_walk_transit),,,,,,,,,,,,walk_transit_ASC_rh,
 util_Drive_to_Transit_tour_mode_ASC,Drive to Transit tour mode ASC ,@(df.is_indiv & df.tour_mode_is_drive_transit),,,,,,,,,,drive_transit_ASC,,,
-util_Kiss_and_Ride_tour_mode_ASC,Kiss and Ride tour mode ASC ,@(df.is_indiv & df.tour_mode_is_knr_transit),,,,,,,,,,knr_transit_ASC,,,
 util_Ride_Hail_tour_mode_ASC_shared_ride_2,Ride Hail tour mode ASC -- shared ride 2,@(df.is_indiv & df.tour_mode_is_ride_hail),,ride_hail_ASC_sr2,,,,,,,,,,,
 util_Ride_Hail_tour_mode_ASC_shared_ride_3_plus,Ride Hail tour mode ASC -- shared ride 3+,@(df.is_indiv & df.tour_mode_is_ride_hail),,,ride_hail_ASC_sr3p,,,,,,,,,,
 util_Ride_Hail_tour_mode_ASC_walk,Ride Hail tour mode ASC -- walk,@(df.is_indiv & df.tour_mode_is_ride_hail),,,,ride_hail_ASC_walk,,,,,,,,,
@@ -211,8 +209,6 @@ util_joint_Walk_to_Transit_tour_mode_ASC_walk,joint - Walk to Transit tour mode 
 util_joint_Walk_to_Transit_tour_mode_ASC_ride_hail,joint - Walk to Transit tour mode ASC -- ride hail,@(df.is_joint & df.tour_mode_is_walk_transit),,,,,,,,,,,,joint_walk_transit_ASC_rh,
 util_joint_Drive_to_Transit_tour_mode_ASC,joint - Drive to Transit tour mode ASC ,@(df.is_joint & df.tour_mode_is_drive_transit),,,,,,,,,,joint_drive_transit_ASC,,,
 util_joint_Drive_to_Transit_tour_mode_ASC_ride_hail,joint - Drive to Transit tour mode ASC -- ride hail,@(df.is_joint & df.tour_mode_is_drive_transit),,,,,,,,,,,,joint_drive_transit_ASC_rh,
-util_joint_Kiss_and_Ride_tour_mode_ASC,joint - Kiss and Ride tour mode ASC,@(df.is_joint & df.tour_mode_is_knr_transit),,,,,,,,,,,joint_knr_transit_ASC,,
-util_joint_Kiss_and_Ride_tour_mode_ASC_ride_hail,joint - Kiss and Ride tour mode ASC -- ride hail,@(df.is_joint & df.tour_mode_is_knr_transit),,,,,,,,,,,,joint_knr_transit_ASC_rh,
 util_joint_Ride_Hail_tour_mode_ASC_shared_ride_2,joint - Ride Hail tour mode ASC -- shared ride 2,@(df.is_joint & df.tour_mode_is_ride_hail),,joint_ride_hail_ASC_sr2,,,,,,,,,,,
 util_joint_Ride_Hail_tour_mode_ASC_shared_ride_3_plus,joint - Ride Hail tour mode ASC -- shared ride 3+,@(df.is_joint & df.tour_mode_is_ride_hail),,,joint_ride_hail_ASC_sr3p,,,,,,,,,,
 util_joint_Ride_Hail_tour_mode_ASC_walk,joint - Ride Hail tour mode ASC -- walk,@(df.is_joint & df.tour_mode_is_ride_hail),,,,joint_ride_hail_ASC_walk,,,,,,,,,
